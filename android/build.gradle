@@ -65,6 +65,9 @@ android {
   sourceSets {
     main {
       java.srcDirs += ["src/main/newarch"]
+      // AGP 9's built-in Kotlin only compiles kotlin.srcDirs, not extra java.srcDirs,
+      // so the Kotlin sources in newarch have to be registered there too
+      kotlin.srcDirs += ["src/main/newarch"]
     }
   }
 }
