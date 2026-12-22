@@ -54,6 +54,7 @@ react-native-auth0/
 ├── ios/                       # NativeBridge.swift, A0Auth0.mm/.h (ObjC++ bridge)
 ├── android/                   # com.auth0.react Kotlin module (new+old arch specs)
 ├── example/                   # Auth0Example app (yarn workspace)
+├── skills/                    # Agent skills, one folder per feature (e.g. mfa, organizations), each with a SKILL.md
 ├── scripts/                   # replace-telemetry-version.js (prebuild)
 ├── lib/                       # Build output (generated — do not edit)
 └── docs/                      # Generated TypeDoc output (do not edit)
@@ -86,6 +87,7 @@ react-native-auth0/
 - Keep platform parity: a public-API change should land in the core interface, native bridge (iOS + Android, **both** `newarch/` and `oldarch/` specs), and web adapter together.
 - After changing `src/specs/NativeA0Auth0.ts`, regenerate CodeGen and update the matching Swift/Kotlin native code.
 - Update `README.md` and `EXAMPLES.md` (and `EXAMPLES-WEB.md` for web-specific changes) in the same PR when changing the public API, configuration options, or supported integration patterns.
+- Update the matching `skills/<feature>/SKILL.md` in the same PR when a change alters how a feature that has a skill behaves or is used (API, options, defaults, errors, minimum version) — see [references/docs-update.md](references/docs-update.md).
 - Keep the version in `package.json` and `.version` in sync (the podspec and telemetry version are derived from `package.json` automatically).
 - Telemetry is shared per-request infrastructure — most features ride on it automatically. Only when you add a **new outbound request path to Auth0** that doesn't go through `HttpClient`: route it through the existing telemetry mechanism (`src/core/utils/telemetry.ts` → the `Auth0-Client` header in `src/core/services/HttpClient.ts`) rather than hand-rolling a client, and preserve the opt-out.
 
@@ -161,6 +163,6 @@ See [references/pitfalls.md](references/pitfalls.md) for the full list with fixe
 
 ## Docs Update Rules
 
-> Documentation is a first-class deliverable. A PR that changes public API, configuration, or integration patterns is **not complete** until the relevant docs are updated in the same PR (see Boundaries → Always Do).
+> Documentation is a first-class deliverable. A PR that changes public API, configuration, integration patterns, or the behaviour of a feature that has a skill is **not complete** until the relevant docs, including `skills/`, are updated in the same PR (see Boundaries → Always Do).
 
-See [references/docs-update.md](references/docs-update.md) for the tracked-docs inventory and the code-to-docs mapping table. Read before finishing a PR that touches the public surface.
+See [references/docs-update.md](references/docs-update.md) for the tracked-docs inventory and the code-to-docs mapping table. Read before finishing a PR that touches the public surface or a feature that has a skill.
