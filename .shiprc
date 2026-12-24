@@ -1,6 +1,10 @@
 {
     "files": {
         "src/core/utils/telemetry.ts": [],
-        ".version": []
+        ".version": [],
+        "skills/custom-token-exchange/SKILL.md": ["library_version: {MAJOR}.{MINOR}.{PATCH}"],
+        "skills/mfa/SKILL.md": ["library_version: {MAJOR}.{MINOR}.{PATCH}"],
+        "skills/organizations/SKILL.md": ["library_version: {MAJOR}.{MINOR}.{PATCH}"],
+        "skills/passkeys/SKILL.md": ["library_version: {MAJOR}.{MINOR}.{PATCH}"]
     }
 }

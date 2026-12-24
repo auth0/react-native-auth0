@@ -16,6 +16,7 @@
     "cpp",
     "*.podspec",
     "app.plugin.js",
+    "skills",
     "!lib/typescript/example",
     "react-native.config.js",
     "!ios/build",
