@@ -6,7 +6,7 @@ We appreciate feedback and contribution to this repo! Before you get started, pl
 
 ## Development workflow
 
-This project is a monorepo managed using [Yarn workspaces](https://yarnpkg.com/features/workspaces). It contains the following packages:
+This project is a monorepo managed using [Yarn workspaces](https://yarnpkg.com/concepts/workspaces). It contains the following packages:
 
 - The library package in the root directory.
 - An example app in the `example/` directory.
